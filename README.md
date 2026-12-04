@@ -1,79 +1,26 @@
 # Stand-up
 
-Sistema de gestão automóvel construído em C# e .NET, com API, aplicação web, cliente Windows e aplicação móvel.
+Stand-up brings vehicle inventory, customer records, bookings, test drives and sales into one automotive management system.
 
-O projeto centraliza a gestão de veículos, clientes, marcações e vendas. A solução separa domínio, aplicação, infraestrutura e apresentação, permitindo reutilizar as regras de negócio em diferentes interfaces.
-
-## Funcionalidades
-
-- Gestão de veículos e respetivas imagens
-- Gestão de clientes
-- Marcações e test-drives
-- Registo e acompanhamento de vendas
-- Dashboard operacional
-- Autenticação e controlo de sessão
-- Acesso através de aplicações web, Windows e móvel
-
-## Estrutura da solução
-
-| Projeto | Responsabilidade |
+| Component | Role |
 | --- | --- |
-| `StandUp.Domain` | Entidades e regras de domínio |
-| `StandUp.Application` | Casos de uso e serviços da aplicação |
-| `StandUp.Infrastructure` | Persistência e integrações técnicas |
-| `StandUp.Presentation.Api` | API ASP.NET Core |
-| `StandUp.Presentation.Web` | Interface web em Blazor |
-| `StandUp.Presentation.WinForms` | Cliente Windows em WinForms |
-| `StandUp.Presentation.Mobile` | Cliente móvel em Flutter |
-| `StandUp.Tests` | Testes automatizados |
+| `StandUp.Domain` and `StandUp.Application` | Business rules and use cases |
+| `StandUp.Infrastructure` | Persistence and integrations, including EF Core and SQLite |
+| `StandUp.Presentation.Api` | ASP.NET Core API |
+| `StandUp.Presentation.Web`, `.WinForms` and `.Mobile` | Blazor, Windows Forms and Flutter clients |
+| `StandUp.Tests` | Automated tests |
 
-## Tecnologias
+## Build and run
 
-- C# e .NET 10
-- ASP.NET Core e Blazor
-- Entity Framework Core e SQLite
-- Windows Forms
-- Flutter e Dart
-- OpenAPI e Sentry
+Use the .NET 10 SDK on Windows to build the full solution, including WinForms. Install the Flutter SDK to run the mobile client.
 
-## Executar localmente
-
-### Pré-requisitos
-
-- SDK .NET 10
-- Flutter SDK, apenas para a aplicação móvel
-
-### Compilar e testar
-
-```bash
+```sh
 dotnet restore "Stand up.sln"
 dotnet build "Stand up.sln"
 dotnet test "Stand up.sln"
-```
-
-### Iniciar a API
-
-```bash
 dotnet run --project StandUp.Presentation.Api
 ```
 
-### Iniciar a aplicação web
+Run `dotnet run --project StandUp.Presentation.Web` in a separate terminal for the web client. For mobile, run `flutter pub get` from `StandUp.Presentation.Mobile`, then `flutter run --dart-define=API_BASE_URL=<api-url>`. Use the URL printed by the API and an address the emulator or device can reach.
 
-```bash
-dotnet run --project StandUp.Presentation.Web
-```
-
-### Iniciar a aplicação móvel
-
-```bash
-cd StandUp.Presentation.Mobile
-flutter pub get
-flutter run --dart-define=API_BASE_URL=http://localhost:5000
-```
-
-No emulador Android, poderá ser necessário utilizar `http://10.0.2.2:5000` como endereço da API.
-
-## Estado
-
-Projeto pessoal em desenvolvimento. Antes de uma utilização em produção, devem ser revistas as configurações, as credenciais locais, a base de dados e os mecanismos de autenticação.
-
+Personal project in development. Review configuration and authentication before using it with real customer data.
